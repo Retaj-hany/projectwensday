@@ -19,7 +19,8 @@ class LoginScreen extends StatelessWidget {
         child: Center(
           child: Form(
             key: formkey,
-            child: Column(
+            child: Column
+            (
               mainAxisAlignment: .center,
               crossAxisAlignment: .center,
               children: [

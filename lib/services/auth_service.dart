@@ -28,21 +28,21 @@ class AuthService {
     }
   }
 
-     static Future<AuthModel> Login({
+  static Future<AuthModel> Login({
     required String email,
     required String password,
   }) async {
     try {
       Response response = await dio.post(
-        "https://e-shoppingapi.runasp.net/api/auth/register",
-        data: {
-          "email": email,
-          "password": password,
-        },
+        "https://e-shoppingapi.runasp.net/api/auth/login",
+        data: {"email": email, "password": password},
       );
-      AuthModel model= AuthModel.fromjson(response.data);
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      await prefs.setString("token", model.data!["token"]);
+      AuthModel model = AuthModel.fromjson(response.data);
+
+      if (model.status) {
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        await prefs.setString("token", model.data!["token"]);
+      }
       return model;
     } on DioException catch (ex) {
       throw Exception(ex.message);
@@ -50,6 +50,4 @@ class AuthService {
       throw Exception("Another Exception: ${ex.toString()}");
     }
   }
-
-
 }
