@@ -22,7 +22,7 @@ class TodoList {
   new({required this.todoss, required this.message, required this.status});
 
   factory TodoList.fromjson(Map json) {
-    final templist = json["todoList"]
+    final templist = json["todoList"] 
         .map<TodoModel>(
           (item) => TodoModel(
             id: item["id"],

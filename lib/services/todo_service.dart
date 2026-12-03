@@ -1,6 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/rendering.dart';
 import 'package:projectwensday/models/todo_model.dart';
 
 class TodoService {
@@ -31,7 +29,10 @@ class TodoService {
     }
   }
 
-  static Future<void> updateTask({required int todoId,required String title}) async {
+  static Future<void> updateTask({
+    required int todoId,
+    required String title,
+  }) async {
     try {
       await dio.put(
         "https://mytodoapi.runasp.net/api/TodoItems/$todoId",
@@ -44,10 +45,9 @@ class TodoService {
     }
   }
 
-   static Future<void> deleteTask({required int todoId}) async {
+  static Future<void> deleteTask({required int todoId}) async {
     try {
-      await dio.delete(
-        "https://mytodoapi.runasp.net/api/TodoItems/$todoId");
+      await dio.delete("https://mytodoapi.runasp.net/api/TodoItems/$todoId");
     } on DioException catch (ex) {
       throw Exception(ex.message);
     } catch (ex) {

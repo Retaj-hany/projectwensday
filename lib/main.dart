@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:projectwensday/providers/auth_provider.dart';
 import 'package:projectwensday/providers/todo_provider.dart';
 import 'package:projectwensday/screens/home_screen.dart';
+import 'package:projectwensday/screens/signup_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -14,7 +16,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (context) => TodoProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (context) => TodoProvider()),
+        ChangeNotifierProvider(create: (context) => AuthProvider()),
+      ],
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
@@ -35,7 +40,7 @@ class MyApp extends StatelessWidget {
           // tested with just a hot reload.
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
-        home: HomeScreen(),
+        home: SignupScreen(),
         debugShowCheckedModeBanner: false,
       ),
     );

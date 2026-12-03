@@ -29,11 +29,11 @@ class HomeScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.playlist_add_check, size: 30, color: Colors.black),
+              Icon(Icons.playlist_add_check, size: 28, color: Colors.black),
               SizedBox(width: 6),
               Text(
                 "ToDayDo",
-                style: TextStyle(fontWeight: .bold, fontSize: 35),
+                style: TextStyle(fontWeight: .bold, fontSize: 30),
               ),
             ],
           ),
@@ -57,43 +57,45 @@ class HomeScreen extends StatelessWidget {
             },
           ),
           SizedBox(height: 20),
-          Container(
-            height: 300,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: .circular(20),
-            ),
-            child: Consumer<TodoProvider>(
-              builder: (context, value, child) {
-                final data = value.model?.todoss;
-                if (data == null) {
-                  value.getData();
-                  return Center(child: CircularProgressIndicator());
-                } else {
-                  return ListView.builder(
-                    itemCount: data.length,
-                    itemBuilder: (context, index) {
-                      return CustomTodo(
-                        model: data[index],
-                        onDelete: () {
-                          value.deleteTask(todoId: data[index].id);
-                        },
-                        onEdint: () {
-                          showModalBottomSheet(
-                            context: context,
-                            builder: (context) {
-                              return UpdateScreen(
-                                id: data[index].id,
-                                oldtitle: data[index].title,
-                              );
-                            },
-                          );
-                        },
-                      );
-                    },
-                  );
-                }
-              },
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: .circular(20),
+              ),
+              child: Consumer<TodoProvider>(
+                builder: (context, value, child) {
+                  final data = value.model?.todoss;
+                  if (data == null) {
+                    value.getData();
+                    return Center(child: CircularProgressIndicator());
+                  } else {
+                    return ListView.builder(
+                      itemCount: data.length,
+                      itemBuilder: (context, index) {
+                        return CustomTodo(
+                          model: data[index],
+                          onDelete: () {
+                            value.deleteTask(todoId: data[index].id);
+                          },
+                          onEdint: () {
+                            showModalBottomSheet(
+                              context: context,
+                              builder: (context) {
+                                return UpdateScreen(
+                                  id: data[index].id,
+                                  oldtitle: data[index].title,
+                                );
+                              },
+                            );
+                          },
+                        );
+                      },
+                    );
+                  }
+                },
+              ),
             ),
           ),
         ],
